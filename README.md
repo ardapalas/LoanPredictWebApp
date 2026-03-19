@@ -1,4 +1,4 @@
-# LoanPredict
+# Loan Predict Web Service
 
 A full-stack machine learning web application that predicts loan approval using a PyTorch neural network. Users fill out a form with their financial and personal details, and the model returns an approval prediction with a confidence score.
 
