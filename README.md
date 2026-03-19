@@ -101,10 +101,7 @@ Open `http://127.0.0.1:8000` in your browser.
 
 - **StandardScaler must be saved and reused at inference.** Without the same scaler, predictions are meaningless.
 - **`torch.compile()` crashes kernels on macOS** — avoid it for small-scale CPU training.
-- **Never use `torch.round()` in loss computation** — it kills gradients. Use it only for accuracy metrics.
 - **SMOTE didn't significantly improve results** with a 4:1 class imbalance — the model handled it well without oversampling.
 - **Dropout (0.3) helped reduce overfitting** — train and test loss curves stayed closer together.
 
-## Author
 
-ARDALP — Mathematics & Computer Science Student at Istanbul Kültür University
