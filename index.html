@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoanPredict</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="logo">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <rect width="32" height="32" rx="8" fill="#2563eb"/>
+          <path d="M8 22L13 12l5 7 4-5 4 8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Loan Predict</span>
+      </div>
+    </header>
+
+    <main>
+      <div class="hero">
+        <h1>Loan Approval Predictor</h1>
+        <p>Fill in your details to instantly find out if your loan would be approved.</p>
+      </div>
+
+      <div class="card">
+        <form id="loanForm">
+
+          <div class="section-title">Personal Information</div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="age">Age</label>
+              <input type="number" id="age" min="18" max="100" placeholder="e.g. 35" required />
+            </div>
+            <div class="field">
+              <label for="gender">Gender</label>
+              <select id="gender" required>
+                <option value="">Select</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="education">Education Level</label>
+              <select id="education" required>
+                <option value="">Select</option>
+                <option value="0">High School</option>
+                <option value="1">Associate</option>
+                <option value="2">Bachelor's</option>
+                <option value="3">Master's</option>
+                <option value="4">PhD</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="city">City</label>
+              <select id="city" required>
+                <option value="">Select</option>
+                <option value="chicago">Chicago</option>
+                <option value="houston">Houston</option>
+                <option value="new_york">New York</option>
+                <option value="san_francisco">San Francisco</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="section-title">Employment & Finances</div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="employment_type">Employment Type</label>
+              <select id="employment_type" required>
+                <option value="">Select</option>
+                <option value="employed">Employed</option>
+                <option value="self_employed">Self-Employed</option>
+                <option value="unemployed">Unemployed</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="years_experience">Years of Experience</label>
+              <input type="number" id="years_experience" min="0" max="50" placeholder="e.g. 8" required />
+            </div>
+            <div class="field">
+              <label for="income">Annual Income ($)</label>
+              <input type="number" id="income" min="0" placeholder="e.g. 75000" required />
+            </div>
+            <div class="field">
+              <label for="credit_score">Credit Score</label>
+              <input type="number" id="credit_score" min="300" max="850" placeholder="e.g. 720" required />
+            </div>
+          </div>
+
+          <div class="section-title">Loan Details</div>
+          <div class="grid-1">
+            <div class="field">
+              <label for="loan_amount">Loan Amount ($)</label>
+              <input type="number" id="loan_amount" min="0" placeholder="e.g. 25000" required />
+            </div>
+          </div>
+
+          <button type="submit" id="submitBtn">
+            <span id="btnText">Check Eligibility</span>
+            <span id="btnSpinner" class="spinner hidden"></span>
+          </button>
+        </form>
+
+        <div id="result" class="result hidden">
+          <div class="result-icon" id="resultIcon"></div>
+          <div class="result-label" id="resultLabel"></div>
+          <div class="result-prob" id="resultProb"></div>
+          <div class="prob-bar-wrap">
+            <div class="prob-bar" id="probBar"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
